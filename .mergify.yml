@@ -1,1 +1,18 @@
-extends: mergify-config
+merge_queue:
+  max_parallel_checks: 1
+  mode: serial
+queue_rules:
+  - name: default
+    merge_method: fast-forward
+    update_method: rebase
+    batch_size: 1
+    max_checks_retries: 0
+    queue_conditions:
+      - "#commits-behind=0"
+pull_request_rules:
+  - name: queue PRs labelled queue
+    conditions:
+      - label=queue
+    actions:
+      queue:
+        name: default
